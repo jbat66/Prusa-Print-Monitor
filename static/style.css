@@ -19,14 +19,14 @@
  body:is([data-layout=desktop],[data-layout=large]) footer{grid-area:controls}
  body:is([data-layout=desktop],[data-layout=large]) #camera-panel{grid-area:camera;min-width:0;margin:24px 0}
  body:is([data-layout=desktop],[data-layout=large]) #camera{display:block;aspect-ratio:16/9;max-height:none}
- body:is([data-layout=desktop],[data-layout=large]) #camera-status{font-size:.85rem;color:#9baebf;margin:8px 0 0}
+ body:is([data-layout=desktop],[data-layout=large]) .camera-caption{font-size:.85rem;color:#9baebf;margin:8px 0 0}
  body[data-layout=desktop] main:has(#camera-panel:not([hidden])) h1{font-size:clamp(3rem,7vw,5.7rem)}
  body[data-layout=large] main:has(#camera-panel:not([hidden])){
   grid-template-columns:minmax(0,1fr) clamp(300px,36vw,640px);
   column-gap:clamp(28px,3vw,48px);
  }
  body[data-layout=large] main:has(#camera-panel:not([hidden])) h1{font-size:clamp(3rem,8vw,10rem)}
- body[data-layout=large] #camera-status{font-size:1rem}
+ body[data-layout=large] .camera-caption{font-size:1rem}
 }
 
 .ack-row{grid-area:acknowledge;margin-top:16px}.ack-row:not([hidden])+footer{margin-top:10px}
@@ -41,6 +41,8 @@ body[data-camera-focus=true] .hero,body[data-camera-focus=true] .metrics{display
 body[data-camera-focus=true] header{order:0}
 body[data-camera-focus=true][data-layout] #camera-panel{order:1;margin:24px 0 0}
 body[data-camera-focus=true][data-layout] #camera{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;cursor:zoom-out}
+body[data-camera-focus=true] .camera-caption{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#camera-countdown{flex:none;text-align:right;white-space:nowrap}
 body[data-camera-focus=true] #notice{order:2}
 body[data-camera-focus=true] .ack-row{order:3}
 body[data-camera-focus=true] footer{order:4}

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.17
+
+- Show the print countdown on the right side of the caption in the enlarged camera view.
+
 ## 0.2.16
 
 - Retry a failed camera after one minute, with up to three additional retries at one-minute intervals.

@@ -36,7 +36,9 @@ function tick(){
  $('state').textContent=data.state;document.body.style.setProperty('--accent',colors[data.state]||'#ffbf69');
  const elapsed=connected&&data.state==='PRINTING'?Math.max(0,data.server_time-data.updated+age):0;
  const remaining=data.remaining===null?null:Math.max(0,data.remaining-elapsed);
- $('remaining').textContent=duration(remaining);
+ const remainingText=duration(remaining);
+ $('remaining').textContent=remainingText;
+ $('camera-remaining').textContent=remainingText;
  $('finish').textContent=connected&&data.state==='PRINTING'&&remaining!==null?new Date(Date.now()+remaining*1000).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'}):'—';
  $('filament').textContent=data.filament>0?duration(Math.max(0,data.filament-elapsed)):'—';
  $('filament-card').hidden=!(data.filament>0);
@@ -133,6 +135,7 @@ $('camera-toggle').onclick=()=>{
 function setCameraFocus(focused){
  focused=focused&&cameraOn;
  document.body.dataset.cameraFocus=String(focused);
+ $('camera-countdown').hidden=!focused;
  $('camera').setAttribute('aria-expanded',String(focused));
  $('camera').setAttribute('aria-label',focused?'Return to printer status view':'Expand camera view');
 }
